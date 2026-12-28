@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FILLS docs</title><link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css?v=5"></head><body>
+<div data-header></div><main class="w" style="max-width:760px;padding-top:40px">
+<div class="eyebrow">Docs</div><h2>How FILLS works</h2>
+<p>Each market has one collateral token, one loan token, one DEX pool that prices them, and a tier. One side must be USDC, USDT0 or WETH. None of this can change after creation.</p>
+<h3 style="margin:28px 0 8px">Prices</h3><p>Uniswap v3 markets use the pool's 30-minute average. v2 markets keep their own 30-minute average, which needs an update at least every 6 hours (any market action does it, or use "Update price"). Borrowing and withdrawing collateral use the lower of average and spot. Liquidation uses the average.</p>
+<h3 style="margin:28px 0 8px">Beta markets (HKT, SENTRY, QUOTRON, WIRED, PRIM)</h3><p>These are different. Their price is not read from a pool by the contract: a FILLS bot reads the pool and posts the 30-minute average about every 5 minutes. You have to trust that bot. Whoever holds its key could post false prices, which could liquidate borrowers or drain what is borrowable, up to each market's cap. If no price arrives for 20 minutes, borrowing, taking back collateral and liquidation pause; repaying still works. The loan asset is WETH.</p><h3 style="margin:28px 0 8px">Health and liquidation</h3><p class="mono">health = collateral value × liquidation threshold ÷ debt</p><p>Below 1.00, anyone may repay part or all of the debt and receive that value in collateral plus the tier's bonus. If the collateral runs out first, the remaining debt is written off against that market's lenders.</p>
+<h3 style="margin:28px 0 8px" id="risks">Risks</h3>
+<div class="warn">
+<p>• Unaudited. A bug could lose everything deposited.</p>
+<p>• A memecoin can crash faster than its 30-minute average. Lenders absorb the shortfall.</p>
+<p>• Holding a thin pool's price up for longer than 30 minutes can let an attacker over-borrow. The depth cap limits this but does not remove it, and liquidity can be added briefly to raise the cap.</p>
+<p>• The cap is per market. Several markets on one pool add up.</p>
+<p>• No liquidation bot is included. Without one, bad debt is more likely.</p>
+<p>• A malicious token (mint, blacklist, pausable or upgradeable) can make collateral worthless or unmovable. Check the token before lending.</p>
+<p>• USDC and USDT0 can be frozen by its issuer.</p>
+<p>• Token names can be copied. Always check the address.</p>
+<p>• Running a lending service may be regulated where you live. Check before opening it to others.</p></div></main>
+<script src="common.js?v=4"></script></body></html>

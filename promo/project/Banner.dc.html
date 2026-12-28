@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FILLS profile banner</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 1500px; height: 500px; position: relative; overflow: hidden; background: #F6F5F2; font-family: Archivo, sans-serif; color: #17151F">
+<svg aria-hidden="true" width="1500" height="500" viewBox="0 0 1500 500" style="position: absolute; left: 0; top: 0; transform: translateY(200px)" fill="none">
+<path d="M0 450C280 360 460 480 760 390S1140 160 1500 190V500H0Z" fill="#6D43F5" opacity=".16"/>
+<path d="M0 485C320 410 520 505 840 420S1200 250 1500 280V500H0Z" fill="#A98BFF" opacity=".3"/>
+<path d="M0 410C280 320 460 440 760 350S1140 120 1500 150" stroke="#6D43F5" stroke-width="2" opacity=".55"/>
+<path d="M0 380C300 300 490 410 790 315S1160 85 1500 115" stroke="#A98BFF" stroke-width="2" opacity=".7"/>
+</svg>
+<div style="position: absolute; right: 100px; top: 70px; display: flex; flex-direction: column; align-items: flex-end; gap: 22px; text-align: right">
+<div style="display: flex; align-items: center; gap: 22px">
+<svg role="img" aria-label="FILLS logo" width="110" height="110" viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" rx="18" fill="#17151F"/><path d="M2 41C10 34 19 34 30 39S52 45 62 37V44C62 54 54 62 44 62H20C10 62 2 54 2 44Z" fill="#6D43F5"/><path d="M20 49V15H47V23H29V29H42V37H29V49Z" fill="#FFFFFF"/></svg>
+<span style="font-size: 110px; font-weight: 800; font-stretch: 125%; line-height: 1">FILLS</span>
+</div>
+<h1 style="margin: 0; font-size: 46px; font-weight: 800; font-stretch: 110%">Lend or borrow against coins on Ink</h1>
+<p style="margin: 0; font-size: 30px; font-weight: 700; color: #4A24C4">fills.market</p>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1500,"height":500}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

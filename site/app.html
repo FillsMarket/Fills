@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FILLS app</title><link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css?v=5"></head><body>
+<div data-header></div><main class="w" style="padding-top:30px">
+<div class="btns" style="justify-content:space-between"><h2 style="margin:0">Markets</h2><button class="btn dark" id="connect">Connect wallet</button></div>
+<div id="msg" class="log" role="status"></div>
+<div class="grid2" id="list" style="margin-top:14px"></div>
+<section><div class="card" style="max-width:640px"><h3>Open a new market</h3>
+<label>Coin address</label><input id="cToken" placeholder="0x…">
+<label>Paired with</label><select id="cQuote"></select>
+<label>Direction</label><select id="cDir"><option value="coll">Post the coin, borrow USDC / USDT0 / WETH</option><option value="loan">Post USDC / USDT0 / WETH, borrow the coin</option></select>
+<label>Price source</label><select id="cSrc"></select>
+<label>Tier</label><select id="cTier"><option value="0">Meme: borrow 30%</option><option value="1">Standard: borrow 55%</option><option value="2">Major: borrow 75%</option></select>
+<div class="btns" style="margin-top:16px"><button class="btn dark" id="create">Create market</button><button class="btn" id="grow" hidden>Extend pool price history</button></div></div></section></main>
+<script src="config.js?v=7"></script><script src="https://cdn.jsdelivr.net/npm/ethers@6.18.0/dist/ethers.umd.min.js" integrity="sha384-lApM4ELRuFNT7NgNqnXB2zFWgSDdhVvmnOHov2DPJz/2zuNpZImXBeklFr18ilvi" crossorigin="anonymous"></script><script src="artifacts-beta.js"></script><script src="common.js?v=4"></script><script src="coins.js?v=4"></script><script src="app.js?v=6"></script><script src="anim.js?v=2"></script></body></html>

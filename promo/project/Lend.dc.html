@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FILLS lending</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 1600px; height: 900px; position: relative; overflow: hidden; background: #17151F; font-family: Archivo, sans-serif; color: #FFFFFF">
+<svg aria-hidden="true" width="1600" height="900" viewBox="0 0 1600 900" style="position: absolute; left: 0; top: 0" fill="none">
+<path d="M0 760C300 640 520 800 860 690S1280 420 1600 450V900H0Z" fill="#6D43F5" opacity=".75"/>
+<path d="M0 830C340 730 600 860 940 760S1320 560 1600 590V900H0Z" fill="#A98BFF" opacity=".45"/>
+<path d="M0 710C300 590 520 750 860 640S1280 370 1600 400" stroke="#A98BFF" stroke-width="3" opacity=".6"/>
+<path d="M0 665C320 560 560 700 900 590S1290 320 1600 345" stroke="#6D43F5" stroke-width="3" opacity=".7"/>
+</svg>
+<div style="position: absolute; left: 100px; top: 80px; display: flex; align-items: center; gap: 20px">
+<svg role="img" aria-label="FILLS logo" width="88" height="88" viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" rx="18" fill="#FFFFFF"/><path d="M20 49V15H47V23H29V29H42V37H29V49Z" fill="#17151F"/></svg>
+<span style="font-size: 48px; font-weight: 800; font-stretch: 125%">FILLS</span>
+</div>
+<h1 style="position: absolute; left: 100px; top: 190px; margin: 0; font-size: 100px; line-height: 1; font-weight: 800; font-stretch: 112%">Lend. <span style="color: #C3AEFF">Earn interest.</span></h1>
+<div style="position: absolute; left: 100px; right: 100px; top: 320px; border-radius: 36px; background: #FFFEFC; color: #141219">
+<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; padding: 28px 48px 20px; font-size: 27px; color: #66626E"><span>Share of the market borrowed</span><span>Borrowers pay a year</span><span style="text-align: right">Lenders earn a year</span></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; padding: 23px 48px; font-size: 44px; border-top: 2px solid #E6E3DD"><span style="font-weight: 800">0%</span><span style="color: #66626E">2%</span><strong style="text-align: right; color: #6D43F5">0%</strong></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; padding: 23px 48px; font-size: 44px; border-top: 2px solid #E6E3DD"><span style="font-weight: 800">50%</span><span style="color: #66626E">8.25%</span><strong style="text-align: right; color: #6D43F5">about 4.1%</strong></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; padding: 23px 48px; font-size: 44px; border-top: 2px solid #E6E3DD"><span style="font-weight: 800">80%</span><span style="color: #66626E">12%</span><strong style="text-align: right; color: #6D43F5">about 9.6%</strong></div>
+</div>
+<p style="position: absolute; left: 104px; bottom: 90px; margin: 0; font-size: 44px; font-weight: 800">fills.market</p>
+<p style="position: absolute; right: 100px; bottom: 98px; margin: 0; font-size: 30px; font-weight: 700">No FILLS fee on interest</p>
+<p style="position: absolute; left: 104px; bottom: 40px; margin: 0; font-size: 24px">Rates change with demand, not guaranteed. Unaudited contracts, you can lose money.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

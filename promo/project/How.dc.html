@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How FILLS works</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 1600px; height: 900px; box-sizing: border-box; padding: 80px; background: #F6F5F2; font-family: Archivo, sans-serif; color: #17151F; display: flex; flex-direction: column; justify-content: space-between">
+<h1 style="margin: 0; font-size: 68px; font-weight: 800; font-stretch: 115%">How a FILLS market works</h1>
+<div style="display: grid; grid-template-columns: 420px 1fr 420px; align-items: center">
+<div style="background: #FFFFFF; border: 2px solid #E4E1EA; border-radius: 28px; padding: 40px; box-sizing: border-box; height: 400px">
+<h2 style="margin: 0 0 24px; font-size: 44px">Lender</h2>
+<p style="margin: 0; font-size: 31px; line-height: 1.45">Supplies WETH or USDT0.<br><br>Earns the interest borrowers pay.</p>
+</div>
+<div style="display: flex; align-items: center; justify-content: center; gap: 18px">
+<svg aria-hidden="true" width="80" height="120" viewBox="0 0 80 120" fill="none" stroke="#6D43F5" stroke-width="6"><path d="M2 40H68M54 26L70 40L54 54"/><path d="M78 80H12M26 66L10 80L26 94"/></svg>
+<div style="width: 330px; height: 330px; border-radius: 50%; background: #17151F; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center">
+<span style="font-size: 46px; font-weight: 800">Market</span>
+<span style="font-size: 25px; line-height: 1.4; color: #D5C8FF">one coin<br>one loan asset<br>one price source</span>
+</div>
+<svg aria-hidden="true" width="80" height="120" viewBox="0 0 80 120" fill="none" stroke="#6D43F5" stroke-width="6"><path d="M2 40H68M54 26L70 40L54 54"/><path d="M78 80H12M26 66L10 80L26 94"/></svg>
+</div>
+<div style="background: #FFFFFF; border: 2px solid #E4E1EA; border-radius: 28px; padding: 40px; box-sizing: border-box; height: 400px">
+<h2 style="margin: 0 0 24px; font-size: 44px">Borrower</h2>
+<p style="margin: 0; font-size: 31px; line-height: 1.45">Posts a coin as collateral.<br><br>Borrows, then repays with interest to get it back.</p>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px">
+<div style="background: #EAE4FD; border-radius: 22px; padding: 30px 36px; font-size: 27px; line-height: 1.45"><strong>Price.</strong> Uniswap v3 or v2: 30-minute average on-chain. Beta coins: posted by a FILLS bot.</div>
+<div style="background: #EAE4FD; border-radius: 22px; padding: 30px 36px; font-size: 27px; line-height: 1.45"><strong>Liquidation.</strong> If collateral falls too far, anyone can repay the debt and collect it plus a bonus.</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

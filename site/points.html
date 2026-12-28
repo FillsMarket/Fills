@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FILLS points</title><link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css?v=5"></head><body>
+<div data-header></div><main class="w" style="padding-top:30px;padding-bottom:100px">
+<h2>FILLS points</h2><p>Lend or borrow on FILLS and earn points. We plan to share <b>2.5% of $FILLS</b> among point holders, in proportion to points.</p>
+<div class="grid2" style="margin-top:20px">
+<div class="card"><h3>How you earn</h3><p><b>Lend:</b> 100 points per $1, per day.</p><p><b>Borrow:</b> 100 points per $1, per day, until you repay.</p><p>Small amounts count too, from $0.50. Lending $0.50 earns 50 points a day.</p><p>1 WETH counts as $1,600. Repaying, adding collateral and clicking more often earn nothing extra: points follow how much you use, for how long.</p></div>
+<div class="card"><h3>Check your wallet</h3><label>Wallet address</label><input id="who" placeholder="0x…"><p id="mine" style="margin-top:14px">Paste your address to see your points.</p></div></div>
+<h3 style="margin:40px 0 12px">Leaderboard</h3><div class="scroll"><table><thead><tr><th>#</th><th>Wallet</th><th>$ used</th><th>Lend</th><th>Borrow</th><th>Total points</th><th>Share of the 2.5%</th></tr></thead><tbody id="rows"><tr><td colspan="7">Loading…</td></tr></tbody></table></div><p><small class="mut">$ used: everything a wallet has lent, posted as collateral or borrowed so far, including money since taken out. WETH counts as $1,600, coins at today's price.</small></p>
+<div class="card" style="margin-top:32px"><h3>The fine print</h3>
+<p>• $FILLS is live. The snapshot date and how to claim will be announced on <a href="https://x.com/FillsMarket">@FillsMarket</a> first.</p>
+<p>• Points are not a token, cannot be transferred and have no cash value. A reward is planned, not guaranteed.</p>
+<p>• FILLS may change the rules or remove wallets that farm or abuse the program. Team wallets don't earn.</p>
+<p>• The contracts have not been audited and you can lose money. Don't deposit just to collect points. <a href="/docs#risks">Read the risks</a>.</p></div>
+</main>
+<script src="config.js?v=7"></script><script src="https://cdn.jsdelivr.net/npm/ethers@6.18.0/dist/ethers.umd.min.js" integrity="sha384-lApM4ELRuFNT7NgNqnXB2zFWgSDdhVvmnOHov2DPJz/2zuNpZImXBeklFr18ilvi" crossorigin="anonymous"></script><script src="artifacts-beta.js"></script><script src="common.js?v=4"></script><script src="points.js?v=8"></script><script src="points-ui.js?v=4"></script><script src="anim.js?v=2"></script></body></html>

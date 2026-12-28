@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Deploy FILLS beta markets</title><link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css?v=5"></head><body>
+<div data-header></div><main class="w" style="max-width:680px;padding-top:30px"><div class="eyebrow">Owner setup</div><h2>Deploy beta markets</h2>
+<div class="warn">This sends real transactions from your wallet and costs ETH on Ink. The contracts are unaudited and cannot be paused or changed after deployment. Use a fresh wallet and test with tiny amounts.</div>
+<div class="card" style="margin-top:18px">
+<p><b>Beta markets for HKT, SENTRY, QUOTRON and WIRED.</b> Each lends WETH. Their price is posted by your bot wallet, and anyone using them has to trust it.</p>
+<label>Bot wallet address (a new wallet that holds only gas, never its key)</label><input id="bot" placeholder="0x…">
+<label>Borrow cap per market, WETH</label><input id="cap" value="0.3">
+<button class="btn dark" id="go" style="margin-top:16px">Connect and deploy <b>→</b></button><div class="log" id="log"></div></div></main>
+<script src="config.js?v=5"></script><script src="https://cdn.jsdelivr.net/npm/ethers@6.18.0/dist/ethers.umd.min.js" integrity="sha384-lApM4ELRuFNT7NgNqnXB2zFWgSDdhVvmnOHov2DPJz/2zuNpZImXBeklFr18ilvi" crossorigin="anonymous"></script><script src="artifacts-beta.js"></script><script src="common.js?v=4"></script><script src="deploy-beta.js"></script></body></html>

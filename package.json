@@ -1,0 +1,22 @@
+{
+  "name": "fills",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "compile": "node scripts/compile.js",
+    "test": "node scripts/compile.js && node scripts/test.js",
+    "e2e": "python3 scripts/e2e.py"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource-variable/archivo": "^6.0.1",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
+    "@openzeppelin/contracts": "^5.0.2",
+    "ethers": "^6.18.0",
+    "ganache": "^7.9.2",
+    "solc": "^0.8.26"
+  }
+}

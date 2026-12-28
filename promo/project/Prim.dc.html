@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PRIM is live on FILLS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 1600px; height: 900px; position: relative; overflow: hidden; background: #17151F; font-family: Archivo, sans-serif; color: #FFFFFF">
+<svg aria-hidden="true" width="1600" height="900" viewBox="0 0 1600 900" style="position: absolute; left: 0; top: 0" fill="none">
+<path d="M0 760C300 640 520 800 860 690S1280 420 1600 450V900H0Z" fill="#6D43F5" opacity=".75"/>
+<path d="M0 830C340 730 600 860 940 760S1320 560 1600 590V900H0Z" fill="#A98BFF" opacity=".45"/>
+<path d="M0 710C300 590 520 750 860 640S1280 370 1600 400" stroke="#A98BFF" stroke-width="3" opacity=".6"/>
+<path d="M0 665C320 560 560 700 900 590S1290 320 1600 345" stroke="#6D43F5" stroke-width="3" opacity=".7"/>
+</svg>
+<div style="position: absolute; left: 100px; top: 80px; display: flex; align-items: center; gap: 20px">
+<svg role="img" aria-label="FILLS logo" width="88" height="88" viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" rx="18" fill="#FFFFFF"/><path d="M20 49V15H47V23H29V29H42V37H29V49Z" fill="#17151F"/></svg>
+<span style="font-size: 48px; font-weight: 800; font-stretch: 125%">FILLS</span>
+</div>
+<h1 style="position: absolute; left: 100px; top: 210px; margin: 0; font-size: 112px; line-height: 1.02; font-weight: 800; font-stretch: 112%">$PRIM is now<br><span style="color: #C3AEFF">live on FILLS.</span></h1>
+<img alt="PRIM token logo" src="prim.jpg" width="340" height="340" style="position: absolute; right: 100px; top: 90px; border-radius: 50%; border: 8px solid #FFFFFF; object-fit: cover">
+<div style="position: absolute; left: 100px; right: 100px; top: 476px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px">
+<div style="border-radius: 30px; background: #FFFEFC; color: #141219; padding: 34px 40px; height: 190px"><div style="font-size: 52px; font-weight: 800; color: #6D43F5">Lend</div><p style="margin: 14px 0 0; font-size: 31px; line-height: 1.35">Supply WETH and earn interest from borrowers</p></div>
+<div style="border-radius: 30px; background: #FFFEFC; color: #141219; padding: 34px 40px; height: 190px"><div style="font-size: 52px; font-weight: 800; color: #6D43F5">Borrow</div><p style="margin: 14px 0 0; font-size: 31px; line-height: 1.35">Post PRIM, borrow up to 30% of its value in WETH</p></div>
+<div style="border-radius: 30px; background: #FFFEFC; color: #141219; padding: 34px 40px; height: 190px"><div style="font-size: 52px; font-weight: 800; color: #6D43F5">Points</div><p style="margin: 14px 0 0; font-size: 31px; line-height: 1.35">Lending and borrowing both earn FILLS points</p></div>
+</div>
+<p style="position: absolute; left: 104px; bottom: 82px; margin: 0; font-size: 44px; font-weight: 800">fills.market/markets</p>
+<p style="position: absolute; right: 100px; bottom: 90px; margin: 0; font-size: 30px; font-weight: 700">Live on Ink</p>
+<p style="position: absolute; left: 104px; bottom: 34px; margin: 0; font-size: 24px">Beta market, price posted by FILLS. Liquidation at 45%. Contracts not audited, you can lose money.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

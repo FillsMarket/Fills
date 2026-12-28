@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Open the PRIM market</title><link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css?v=5"></head><body>
+<div data-header></div><main class="w" style="max-width:680px;padding-top:30px"><div class="eyebrow">Owner setup</div><h2>Open the PRIM market</h2>
+<div class="warn">This sends real transactions from your wallet and costs ETH on Ink. The contracts are unaudited and cannot be paused or changed after deployment. Use a fresh wallet and test with tiny amounts.</div>
+<div class="card" style="margin-top:18px">
+<p><b>One Beta market: post $PRIM, borrow WETH.</b> You can borrow up to 30% of value. Its price is posted by your bot wallet, and anyone using it has to trust it.</p>
+<p class="mut">Coin: <span class="mono">0x7747667409567632a95a3b09f860966d0ed6b92e</span><br>Bot wallet: <span class="mono">0x67bffeff2e1981f2b4b4bb50d64eb8596b27de29</span><br>Borrow cap: 0.3 WETH</p>
+<button class="btn dark" id="go" style="margin-top:16px">Connect and deploy <b>→</b></button><div class="log" id="log"></div></div></main>
+<script src="config.js?v=5"></script><script src="https://cdn.jsdelivr.net/npm/ethers@6.18.0/dist/ethers.umd.min.js" integrity="sha384-lApM4ELRuFNT7NgNqnXB2zFWgSDdhVvmnOHov2DPJz/2zuNpZImXBeklFr18ilvi" crossorigin="anonymous"></script><script src="artifacts-beta.js"></script><script src="common.js?v=4"></script><script src="deploy-prim.js"></script></body></html>

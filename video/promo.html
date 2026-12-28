@@ -1,0 +1,83 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:A;src:url(a.woff2);font-weight:100 900;font-stretch:62% 125%}@font-face{font-family:M;src:url(m.woff2)}
+:root{--bg:#f6f5f2;--ink:#141219;--mut:#66626e;--line:#e6e3dd;--acc:#6d43f5;--acc2:#a98bff;--soft:#eeeafd;--up:#0c8a5b}
+*{margin:0;padding:0;box-sizing:border-box}body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-family:A;color:var(--ink)}
+#stage,.sc{position:absolute;inset:0}#bg{position:absolute;inset:0}.sc{display:none}
+h1{font-size:104px;line-height:1.02;letter-spacing:-.03em;font-weight:800;font-stretch:112%}h1 em{font-style:normal;color:var(--acc)}
+.mono{font-family:M;letter-spacing:.14em;text-transform:uppercase;font-size:24px;color:var(--acc)}
+.left{position:absolute;left:120px;top:250px;width:700px}.left p{font-size:34px;line-height:1.45;color:var(--mut);margin-top:30px}.left h1{font-size:92px;margin-top:18px}
+.win{position:absolute;left:930px;top:150px;width:870px;height:760px;background:#fffefc;border:1px solid var(--line);border-radius:36px;box-shadow:0 50px 120px #3a1d9933;overflow:hidden}
+.bar{height:92px;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 36px;gap:16px;font-weight:800;font-size:32px}.bar img{width:48px}
+.wal{margin-left:auto;font-family:M;font-size:21px;border:1px solid var(--line);border-radius:40px;padding:12px 24px;font-weight:500}
+.in{padding:36px 44px}.row{display:flex;justify-content:space-between;align-items:center;padding:19px 0;border-bottom:1px solid var(--line);font-size:28px;color:var(--mut)}.row b{color:var(--ink);font-family:M;font-weight:500}
+.title{display:flex;justify-content:space-between;align-items:center;font-size:40px;font-weight:800;margin-bottom:14px}.pill{font-size:21px;background:var(--soft);color:var(--acc);border-radius:30px;padding:9px 20px;font-weight:600}
+.field{margin-top:26px;border:2px solid var(--line);border-radius:22px;padding:22px 28px;font-size:46px;font-family:M;display:flex;justify-content:space-between;height:104px;align-items:center}.field span:last-child{font-size:26px;color:var(--mut)}
+.btn{margin-top:22px;height:96px;border-radius:50px;background:var(--ink);color:#fff;font-size:34px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.toast{position:absolute;right:44px;bottom:44px;left:44px;text-align:center;background:var(--up);color:#fff;border-radius:18px;padding:18px 30px;font-size:27px;font-weight:700;box-shadow:0 14px 40px #0c8a5b55}
+.pts{position:absolute;left:120px;bottom:150px;display:flex;align-items:center;gap:22px;background:var(--ink);color:#fff;border-radius:28px;padding:24px 36px}.pts .n{font-size:54px;font-family:M}.pts small{font-size:24px;color:#c9bfff;display:block}
+.star{width:64px;height:64px;border-radius:50%;background:var(--acc);display:flex;align-items:center;justify-content:center;font-size:34px}
+.center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.coin{width:58px;height:58px;border-radius:50%;background:var(--acc);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:27px;margin-right:20px;vertical-align:middle}
+.foot{position:absolute;left:0;right:0;bottom:36px;text-align:center;font-size:22px;color:var(--mut);z-index:5}
+#cur{position:absolute;width:52px;z-index:8;left:0;top:0;filter:drop-shadow(0 6px 8px #0005)}#ring{position:absolute;border:5px solid var(--acc);border-radius:50%;z-index:7}
+#money{position:absolute;inset:0;z-index:9;display:none;overflow:hidden;background:radial-gradient(circle at 50% 45%,#8b66ff,#6d43f5 40%,#2a1672);color:#fff;text-align:center}#money .box{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}#money .v{font-size:420px;font-weight:800;font-stretch:112%;letter-spacing:-.04em;line-height:1;text-shadow:0 30px 80px #0006}#money .t{font-size:58px;font-weight:700;margin-top:30px}#money .ring{position:absolute;left:50%;top:50%;border:6px solid #fff;border-radius:50%}
+#flash{position:absolute;inset:0;z-index:10;pointer-events:none}#flash{background:#fff}</style><body>
+<canvas id="bg" width="1920" height="1080"></canvas><div id="stage"></div>
+<div class="foot" id="foot">Demo with example numbers · Unaudited contracts, you can lose money</div>
+<div id="ring"></div><svg id="cur" viewBox="0 0 24 24"><path d="M4 2l16 11h-7l-3.5 8z" fill="#141219" stroke="#fff" stroke-width="1.6"/></svg><div id="money"><div class="ring"></div><div class="ring"></div><div class="box"><div class="v"></div><div class="t"></div></div></div><div id="flash"></div>
+<script>
+const B=60/128, L=8*B, $=s=>document.querySelector(s), clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const out=x=>1-Math.pow(1-clamp(x),3), back=x=>{x=clamp(x);return 1+2.7*Math.pow(x-1,3)+1.7*Math.pow(x-1,2)};
+const num=n=>Math.round(n).toLocaleString('en-US');
+const coin=s=>`<span class="coin">${s[0]}</span>`;
+const win=(body,toast)=>`<div class="win a" data-d="0.1"><div class="bar"><img src="logo.svg">FILLS<span class="wal">0x12…demo</span></div><div class="in">${body}</div>${toast?`<div class="toast" data-toast>✓ ${toast}</div>`:''}</div>`;
+const left=(k,h,p)=>`<div class="left"><div class="mono a" data-d="0">${k}</div><h1 class="a" data-d="0.12">${h}</h1><p class="a" data-d="0.3">${p}</p></div>`;
+const pts=(label)=>`<div class="pts a" data-d="0.5"><div class="star">★</div><div><small>${label}</small><span class="n" data-pts></span></div></div>`;
+const row=(a,b,x='')=>`<div class="row"><span>${a}</span><b ${x}>${b}</b></div>`;
+const field=(unit)=>`<div class="field"><span data-type></span><span>${unit}</span></div>`;
+const S=[
+{html:`<div class="center"><img class="a" data-d="0" src="logo.svg" style="width:250px"><h1 class="a" data-d="${B}" style="font-size:150px;margin-top:40px">Keep your coin.</h1><h1 class="a" data-d="${B*3}" style="font-size:150px"><em>Borrow against it.</em></h1><div class="mono a" data-d="${B*5}" style="margin-top:50px">Lending markets on Ink · earn points</div></div>`},
+{html:left('Step 1 · Pick a market','Isolated markets<br><em>on Ink.</em>','Connect your wallet and choose. A problem in one market stays in that market.')+win(`<div class="title">Markets</div>`+[['WETH','USD₮0','Meme'],['HKT','WETH','Beta · 30%'],['SENTRY','WETH','Beta · 30%'],['QUOTRON','WETH','Beta · 30%'],['WIRED','WETH','Beta · 30%']].map((m,i)=>`<div class="row a" data-d="${.3+i*B/2}"><span>${coin(m[0])}<b style="font-family:A;font-weight:800">${m[0]} → ${m[1]}</b></span><span class="pill">${m[2].replace('Meme','Live')}</span></div>`).join('')),cur:[[1500,900],[1360,450]]},
+{html:left('Step 2 · Lend','Lend WETH.<br><em>Earn interest.</em>','Borrowers pay you. And you collect points every day your WETH is lent.')+win(`<div class="title">${'HKT → borrow WETH'}<span class="pill">Lend</span></div>`+row('You lend','$0','data-after="0.5 WETH · $800"')+row('Lending points','100 per $1 / day')+field('WETH')+`<div class="btn" data-btn>Lend WETH</div>`,'Lent 0.5 WETH')+pts('Lending $800 earns, per day'),type:'0.5',rate:80000,cur:[[1700,950],[1360,706]]},
+{html:left('Step 3 · Post collateral','Your coin stays<br><em>yours.</em>','Post HKT as collateral. No selling needed.')+win(`<div class="title">HKT → borrow WETH<span class="pill">Beta · price by FILLS</span></div>`+row('Your collateral','$0','data-after="$1,000 of HKT"')+row('Borrow limit','30%')+field('USD of HKT')+`<div class="btn" data-btn>Post HKT collateral</div>`,'Collateral posted'),type:'1,000',cur:[[1700,950],[1360,706]]},
+{html:left('Step 4 · Borrow','Borrow WETH<br><em>against it.</em>','Up to 30% of your coin\'s value. Watch your health: if it drops below 1, you can be liquidated.')+win(`<div class="title">HKT → borrow WETH<span class="pill">Borrow</span></div>`+row('Your debt','$0','data-after="0.1875 WETH · $300"')+row('Health','—','data-after="1.50"')+field('WETH')+`<div class="btn" data-btn>Borrow WETH</div>`,'Borrowed 0.1875 WETH')+pts('Borrowing $300 earns, per day'),type:'0.1875',rate:30000,cur:[[1700,950],[1360,706]]},
+{html:left('Step 5 · Repay','Repay<br><em>any time.</em>','Clear the debt and take your collateral back. Points you already earned stay.')+win(`<div class="title">HKT → borrow WETH<span class="pill">Repay</span></div>`+row('Your debt','$300 + interest','data-after="$0 ✓"')+row('Your collateral','$1,000 of HKT')+field('WETH')+`<div class="btn" data-btn>Repay all</div>`,'Debt repaid'),type:'All',cur:[[1700,950],[1360,706]]},
+{html:left('Points','Use it.<br><em>Stack points.</em>','2.5% of $FILLS is planned to be shared by points. A reward is planned, not guaranteed.')+win(`<div class="title">Your points<span class="pill">Example · 30 days</span></div><div style="text-align:center;font-family:M;font-size:120px;color:var(--acc);padding:34px 0" data-big></div>`+`<div class="a" data-d="${B*2}">`+row('Lending $800 × 30 days','2,400,000')+'</div>'+`<div class="a" data-d="${B*3}">`+row('Borrowing $300 × 7 days','210,000')+'</div>'+`<div class="a" data-d="${B*4}" style="font-size:29px;line-height:1.5;color:var(--mut);margin-top:34px;text-align:center">Your share = your points ÷ everyone's points<br><b style="color:var(--ink)">× 2.5% of $FILLS</b></div>`),big:2610000},
+{html:`<div class="center"><img class="a" data-d="0" src="logo.svg" style="width:190px"><h1 class="a" data-d="${B}" style="font-size:136px;margin-top:36px">Lend. Borrow. Repay.</h1><h1 class="a" data-d="${B*2}" style="font-size:136px"><em>Earn points.</em></h1><div class="a" data-d="${B*4}" style="margin-top:56px;background:var(--ink);color:#fff;border-radius:80px;padding:30px 80px;font-size:64px;font-weight:800">fills.market</div><div class="mono a" data-d="${B*5}" style="margin-top:36px;text-transform:none">@FillsMarket · earn points toward $FILLS</div></div>`}];
+const MONEY=[['$300','from $1,000 of your coin. No selling.'],['$1,000','of HKT can borrow up to $300'],['$800','lent. Interest plus 80,000 points a day.'],['$1,000','of HKT posted. Still yours.'],['$300','borrowed in WETH. 30,000 points a day.'],['$0','debt left. Your HKT comes back.'],['$FILLS','2.5% planned for point holders.']];
+$('#stage').innerHTML=S.map((s,i)=>`<div class="sc" id="s${i}">${s.html}</div>`).join('');
+const g=$('#bg').getContext('2d');
+function bg(t,kick){g.fillStyle='#f6f5f2';g.fillRect(0,0,1920,1080);
+ for(let k=0;k<14;k++){g.beginPath();const y=360+k*48,a=60+30*Math.sin(k)+kick*26;for(let x=0;x<=1920;x+=24){const v=y+Math.sin(x/330+t*.9+k*.55)*a+Math.sin(x/140-t*1.3+k)*16-(x/1920)*170;x?g.lineTo(x,v):g.moveTo(x,v)}
+ g.strokeStyle=`rgba(109,67,245,${.07+(k%4==0?.13:0)+kick*.05})`;g.lineWidth=k%4==0?3:22;g.stroke()}}
+window.render=t=>{
+ const i=Math.min(S.length-1,Math.floor(t/L)),u=t-i*L,s=S[i],el=$('#s'+i);
+ const beat=(t%B)/B,kick=Math.exp(-beat*7);bg(t,kick);
+ S.forEach((_,j)=>$('#s'+j).style.display=j==i?'block':'none');
+ // punch-in and shake on each cut, small pulse on each beat
+ // zoom hit on each cut, a smaller zoom on each beat, push into the key figure before the $ moment
+ const hit=Math.exp(-u*9),money=i<MONEY.length?u-B*6:-1,push=i<MONEY.length?Math.pow(clamp((u-B*5.4)/(B*.6)),3):0,z=1+.3*hit+.018*kick+.9*push;
+ $('#stage').style.transformOrigin=push?(s.cur||s.big?'1365px 520px':'960px 540px'):'960px 540px';
+ $('#stage').style.transform=`translate(${Math.sin(u*95)*18*hit}px,${Math.cos(u*83)*12*hit}px) scale(${z}) rotate(${(i%2?1:-1)*1.2*hit}deg)`;
+ $('#flash').style.opacity=i?.8*Math.exp(-u*18):0;
+ const m=$('#money');m.style.display=money>=0?'block':'none';
+ if(money>=0){const p=back(money/.3),end=Math.pow(clamp((u-(L-.13))/.13),2),k=Math.exp(-((money%B)/B)*6);
+  m.querySelector('.v').textContent=MONEY[i][0];m.querySelector('.t').textContent=MONEY[i][1];
+  m.querySelector('.box').style.transform=`scale(${(.25+.75*p)*(1+.09*k)+money*.06+end*2.6})`;
+  m.querySelectorAll('.ring').forEach((r,n)=>{const q=clamp((money-n*B)/.55),d=300+q*2100;Object.assign(r.style,{width:d+'px',height:d+'px',margin:`${-d/2}px 0 0 ${-d/2}px`,opacity:q>0?(1-q)*.6:0})});
+  if(money<.1)$('#flash').style.opacity=.7*(1-money/.1)}
+ $('#foot').style.color=money>=0?'#e4dcff':'';$('#foot').style.zIndex=11;
+ el.querySelectorAll('.a').forEach(a=>{const p=(u-(+a.dataset.d))/.38;a.style.opacity=clamp(p*2.5);a.style.transform=`translateY(${(1-back(p))*70}px) scale(${.92+.08*back(p)})`});
+ const click=B*4, done=u>=click;
+ const ty=el.querySelector('[data-type]');if(ty)ty.textContent=s.type.slice(0,Math.floor(clamp((u-B*1.5)/(B*2))*s.type.length+.001))+(u<click&&beat<.5?'|':'');
+ el.querySelectorAll('[data-after]').forEach(b=>{b.dataset.before??=b.textContent;b.textContent=done?b.dataset.after:b.dataset.before;b.style.color=done?'#6d43f5':'';b.style.display='inline-block';b.style.transform=`scale(${done?1+.25*Math.exp(-(u-click)*8):1})`});
+ const bt=el.querySelector('[data-btn]');if(bt){bt.style.transform=`scale(${done?1-.07*Math.exp(-(u-click)*12):1})`;bt.style.background=done?'#6d43f5':'#141219'}
+ const to2=el.querySelector('[data-toast]');if(to2){const p=back((u-click-.08)/.35);to2.style.opacity=done?1:0;to2.style.transform=`translateX(${(1-p)*120}px)`}
+ const pn=el.querySelector('[data-pts]');if(pn)pn.textContent='+'+num(s.rate*out((u-click)/(B*2.2)));
+ const bn=el.querySelector('[data-big]');if(bn)bn.textContent=num(s.big*out((u-.2)/(B*6)));
+ const c=$('#cur'),r=$('#ring');
+ if(s.cur&&u<B*5.4){const p=out((u-B*2)/(B*1.8)),x=s.cur[0][0]+(s.cur[1][0]-s.cur[0][0])*p,y=s.cur[0][1]+(s.cur[1][1]-s.cur[0][1])*p;c.style.display='block';c.style.transform=`translate(${x}px,${y}px) scale(${done&&u-click<.12?.82:1})`;
+  const q=(u-click)/.4;r.style.display=q>0&&q<1?'block':'none';const d=30+q*190;Object.assign(r.style,{left:x+8-d/2+'px',top:y+4-d/2+'px',width:d+'px',height:d+'px',opacity:1-q})}
+ else{c.style.display='none';r.style.display='none'}
+};
+</script>
